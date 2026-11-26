@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kiểm tra công việc</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Công việc">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
 <style>
@@ -98,7 +105,7 @@ pre,.scroll{overflow-x:auto}
 <div class="band">
   <div class="top">
     <div><h1>Kiểm tra công việc: hợp đồng &amp; bill</h1><div class="sub" id="sub">Đang tải dữ liệu…</div></div>
-    <div class="acts"><button class="btn" id="reload">Làm mới</button><button class="btn" id="xlsx">Xuất Excel</button><button class="btn" id="lockbtn" title="Quên mã PIN trên máy này">Khóa</button><button class="btn pri" id="add">+ Thêm việc</button></div>
+    <div class="acts"><button class="btn" id="install" hidden>Cài app</button><button class="btn" id="reload">Làm mới</button><button class="btn" id="xlsx">Xuất Excel</button><button class="btn" id="lockbtn" title="Quên mã PIN trên máy này">Khóa</button><button class="btn pri" id="add">+ Thêm việc</button></div>
   </div>
   <div id="note"></div>
   <div class="hero">
@@ -315,6 +322,13 @@ async function exportX(){
 })();
 setInterval(()=>{if(PIN&&$('#lock').hidden&&!busy&&$('#modal').hidden&&document.visibilityState==='visible')api('getData').then(apply).catch(()=>{})},60000);
 document.addEventListener('visibilitychange',()=>{if(PIN&&$('#lock').hidden&&document.visibilityState==='visible'&&!busy&&$('#modal').hidden)api('getData').then(apply).catch(()=>{})});
+let deferredInstall=null;
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('#install').hidden=false});
+addEventListener('appinstalled',()=>{deferredInstall=null;$('#install').hidden=true;toast('Đã cài app Kiểm tra công việc.')});
+if(!standalone()&&/iphone|ipad|ipod/i.test(navigator.userAgent))$('#install').hidden=false;
+$('#install').addEventListener('click',async()=>{if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;deferredInstall=null;if(r.outcome==='accepted')$('#install').hidden=true}else toast('Trên iPhone: bấm nút Chia sẻ rồi chọn "Thêm vào MH chính".')});
 }
 </script>
 </body>
