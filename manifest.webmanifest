@@ -1,14 +1,14 @@
 {
-  "name": "Kiểm tra công việc",
+  "name": "Công việc",
   "short_name": "Công việc",
-  "description": "Theo dõi hợp đồng & bill",
+  "description": "Theo dõi công việc: hạn chót, tiến độ, việc con",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ffffff",
-  "theme_color": "#0b4f8a",
+  "background_color": "#1240e0",
+  "theme_color": "#1240e0",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
